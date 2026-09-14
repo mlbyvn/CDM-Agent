@@ -1,0 +1,24 @@
+cdm:
+  schema_root: /app/vendor/cdm/schemaDocuments
+  manifests:
+    - model_id: retail_banking
+      path: cdm:/FinancialServices/RetailBankingCoreDataModel/RetailBankingCoreDataModel.1.1.manifest.cdm.json
+    - model_id: application_common
+      path: cdm:/core/applicationCommon/applicationCommon.manifest.cdm.json
+
+ingestion:
+  collection_name: cdm_models
+  batch_size: 64
+  source_revision: dd21d715e05ebf740a11356c80b5c3b4c38a89c2
+
+llm:
+  model: gpt-5.4-mini
+  reasoning_effort: medium
+  timeout: 60
+  max_retries: 3
+
+embedding:
+  model: text-embedding-3-large
+
+retrieval:
+  top_k: 8

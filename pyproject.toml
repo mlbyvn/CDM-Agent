@@ -1,0 +1,17 @@
+[project]
+name = "business-data-model"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "commondatamodel-objectmodel>=1.7.6",
+    "dotenv>=0.9.9",
+    "langchain-openai>=1.6.2",
+    "pydantic>=2.13.5",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.3",
+    "pyyaml>=6.0.3",
+    "qdrant-client[fastembed]>=1.19.0",
+    "tiktoken>=0.14.0",
+]
