@@ -135,11 +135,20 @@ time. A successful run should report a non-zero `chunk_count`.
 
 Test the complete retrieval and answer flow interactively:
 
+For local Qdrant:
 ```bash
 docker run --rm -it \
   --env-file .env \
   -e QDRANT_URL=http://host.docker.internal:6333 \
   cdm-rag:latest cdm-rag chat
+```
+
+For cloud Qdrant client:
+```bash
+docker run --rm -it \
+  --env-file .env \
+  cdm-rag \
+  cdm-rag chat
 ```
 
 Start the API:
