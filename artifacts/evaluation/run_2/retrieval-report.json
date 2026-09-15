@@ -1,0 +1,311 @@
+{
+  "judge_model": "gpt-5.6-sol",
+  "case_count": 12,
+  "duration_seconds": 584.6802522909711,
+  "averages": {
+    "context_precision": 0.7234848484540702,
+    "context_recall": 0.8458333333333333
+  },
+  "cases": [
+    {
+      "case_id": "generated-1",
+      "user_input": "retail_banking FinancialHolding integration key purpose",
+      "reference": "The integrationKey attribute is a nullable string used by the system integrator to uniquely define a FinancialHolding data record. It is not a primary key.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:integrationKey",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:integrationKey",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_directdebit.1.1.cdm.json/FIDirectDebit:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:type_attribute:integrationKey"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.9821428571288265,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-2",
+      "user_input": "Is the balance valye nullable?",
+      "reference": "Yes. The balance is a nullable currency attribute representing the value of the financial holding in its original currency. It is not a primary key.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balanceDefault",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balanceDefaultDisplayValue",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balanceDefault",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balanceDefaultDisplayValue",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balanceDefault",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balance_Base"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.9999999999916667,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-3",
+      "user_input": "How is the nullable performance3Y attribute defined for the FHInvestment entity in the retail_banking model, including its measurement period, data type, and primary key status?",
+      "reference": "For the FHInvestment entity in the retail_banking model, performance3Y is a type attribute displayed as \"Performance 3y.\" It represents the performance of investments over the last three years, measured as a rolling 36-month period. Its data type is double, it is nullable, and it is not a primary key.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:performance3Y",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:performanceYTD",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:performance1Y",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:investmentTimeFrame",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:gainLoss",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:openeddate",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:name",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balanceDisplayValue",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balanceDefaultDisplayValue",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:portfolioName"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-4",
+      "user_input": "What FH_CreditlineId get referenced by?",
+      "reference": "FinancialHolding.details references FHLineOfCredit.FH_CreditlineId in the FinancialHolding to FHLineOfCredit direction.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:FH_CreditlineId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:FH_CreditlineId",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:FH_LoanId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:statecode",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:statuscode",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:name",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:FH_AccountId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:creditLimit",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:FH_LoanId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:creditlimit_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:financialHoldingCategory"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-5",
+      "user_input": "How original currency balance and balance exchange rate give balance in base currency?",
+      "reference": "The balance is the financial holding value in its original currency. The balance exchange rate states how many default-currency units equal one unit of that original transaction currency. Applying that rate converts the balance to the balance in base currency.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balancedisplayvalue_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balancedisplayvalue_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balancedisplayvalue_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:cashbalance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:balanceExchangerate",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balancedisplayvalue_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balanceExchangerate",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balanceExchangerate",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:availablebalance_Base"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.1992424242357828,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-6",
+      "user_input": "How do the detials references for FHLineOfCredit and FIOverdraft differ, and which identifer does each source entity use to link to its target record?",
+      "reference": "For FHLineOfCredit, the Details_FHLineOfCredit relationship links FinancialHolding.details to FHLineOfCredit.FH_CreditlineId, with the direction FinancialHolding to FHLineOfCredit. For FIOverdraft, the Details_FIOverdraft relationship links FinancialHoldingInstrument.details to FIOverdraft.fi_OverdraftId, with the direction FinancialHoldingInstrument to FIOverdraft.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:FH_CreditlineId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:fi_OverdraftId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:integrationKey",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:FH_CreditlineId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:FH_LoanId",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:type_attribute:fi_OverdraftId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:type_attribute:integrationKey",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:FH_AccountId",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:UTCConversionTimeZoneCode",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:FH_InvestmentId"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.7642857142704286,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-7",
+      "user_input": "FI Card status vs Relationship entity status and Relationship type?",
+      "reference": "The FI Card statuscode is a nullable listLookup that gives the reason for the FI Card’s status. In the Relationship entity, statecode is a required listLookup representing the Relationship’s status, while relationshiptype is a nullable listLookup specifying the relationship type selected from the relationship role option set. None of these attributes is a primary key.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:status",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:statuscode",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:fi_CardId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:cardholder:cdm:/FinancialServices/RetailBankingCoreDataModel/Contact.1.0.cdm.json/Contact:contactId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:cardholder:cdm:/FinancialServices/RetailBankingCoreDataModel/Account.1.0.cdm.json/Account:accountId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:statecode",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:entity_attribute:Cardholder",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_standingorder.1.1.cdm.json/FIStandingOrder:fi_StandingOrderId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:fi_CardId",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Relationship.1.1.cdm.json/Relationship",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:fi_OverdraftId"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.5833333333041666,
+        "context_recall": 0.25
+      }
+    },
+    {
+      "case_id": "generated-8",
+      "user_input": "How does the nullable overriddenCreatedOn record creation timestamp represent the record migration date and time for FinancialHoldingInstrument and FHAccount in the retail_banking model?",
+      "reference": "In both the FinancialHoldingInstrument and FHAccount entities, overriddenCreatedOn is a nullable, non-primary-key dateTime attribute displayed as Record Created On. It records the date and time that each record was migrated.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Groupfinancialholding.1.1.cdm.json/GroupFinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Customerfinancialholding.1.1.cdm.json/CustomerFinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Relationship.1.1.cdm.json/Relationship:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Lifemoment.1.1.cdm.json/LifeEvent:type_attribute:overriddenCreatedOn"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.8766233766087662,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-9",
+      "user_input": "In the retail_banking model, how does a FinancialHolding record use its details attribute to conect to an FHLineOfCredit record, and what does the nullable balance_Base atribbute on that linked FHLineOfCredit represent for currency reporting?",
+      "reference": "A FinancialHolding record uses its details attribute to reference the FH_CreditlineId attribute of an FHLineOfCredit record, creating a relationship directed from FinancialHolding to FHLineOfCredit. On the linked FHLineOfCredit, the balance_Base attribute is a nullable, non-primary-key currency attribute that represents the value of the balance in base currency.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balancedisplayvalue_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:laststatementbalance_Base",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:FH_CreditlineId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:balance_Base",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:balanceDisplayValue",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:balance",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balance_Base",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:balance"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.4499999999775,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-10",
+      "user_input": "How does the details attribute define relationships in the retail_banking model for FinancialHolding and FinancialHoldingInstrument, including the referenced entities, target attributes, and relationship directions?",
+      "reference": "In the retail_banking model, FinancialHolding.details references FHLineOfCredit.FH_CreditlineId through the Details_FHLineOfCredit relationship, directed from FinancialHolding to FHLineOfCredit. Similarly, FinancialHoldingInstrument.details references FIOverdraft.fi_OverdraftId through the Details_FIOverdraft relationship, directed from FinancialHoldingInstrument to FIOverdraft.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_card.1.1.cdm.json/FICard:fi_CardId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_directdebit.1.1.cdm.json/FIDirectDebit:fi_DirectDebitId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:financialHolding:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:financialholdingId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_standingorder.1.1.cdm.json/FIStandingOrder:fi_StandingOrderId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:FH_CreditlineId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_overdraft.1.1.cdm.json/FIOverdraft:fi_OverdraftId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:FH_InvestmentId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:FH_AccountId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:FH_SavingId",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:details:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:FH_LoanId",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:entity_attribute:Details",
+        "relationship:retail_banking:cdm:/FinancialServices/RetailBankingCoreDataModel/Customerfinancialholding.1.1.cdm.json/CustomerFinancialHolding:financialHoldingID:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:financialholdingId"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.26666666665333333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "case_id": "generated-11",
+      "user_input": "How dose FinancialHolding link to FHLineOfCredit, and is timeZoneRuleVersionNumber nullable?",
+      "reference": "FinancialHolding.details references FHLineOfCredit.FH_CreditlineId. The FHLineOfCredit timeZoneRuleVersionNumber is a nullable integer used internally and is not a primary key.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Customerfinancialholding.1.1.cdm.json/CustomerFinancialHolding:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Groupfinancialholding.1.1.cdm.json/GroupFinancialHolding:type_attribute:timeZoneRuleVersionNumber",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:UTCConversionTimeZoneCode",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:timeZoneRuleVersionNumber",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:financialHoldingType"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.5833333333041666,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "case_id": "generated-12",
+      "user_input": "When integrating and synchronize FHAccount records across retail banking systems, what does overriddenCreatedOn and balance fields each means, which data type they using, can either field be left null, and is any of them a primary key for uniquely identify the financial holding record?",
+      "reference": "For the FHAccount entity, overriddenCreatedOn has the display name \"Record Created On\" and stores the date and time when the record was migrated. Its data type is dateTime, it is nullable, and it is not a primary key. The balance attribute has the display name \"Balance\" and stores the balance or value of the financial holding in its original currency. Its data type is currency, it is also nullable, and it is not a primary key. Therefore, neither of these FHAccount attributes is designated as a primary key for uniquely identifying the record.",
+      "model_id": "retail_banking",
+      "retrieved_chunk_ids": [
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholding.1.1.cdm.json/FinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Financialholdinginstrument.1.1.cdm.json/FinancialHoldingInstrument:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Customerfinancialholding.1.1.cdm.json/CustomerFinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Groupfinancialholding.1.1.cdm.json/GroupFinancialHolding:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_investment.1.1.cdm.json/FHInvestment:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_saving.1.1.cdm.json/FHSaving:type_attribute:overriddenCreatedOn",
+        "entity-summary:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_account.1.1.cdm.json/FHAccount",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_creditline.1.1.cdm.json/FHLineOfCredit:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Relationship.1.1.cdm.json/Relationship:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fh_loan.1.1.cdm.json/FHLoan:type_attribute:overriddenCreatedOn",
+        "attribute-detail:cdm:/FinancialServices/RetailBankingCoreDataModel/Fi_directdebit.1.1.cdm.json/FIDirectDebit:type_attribute:overriddenCreatedOn"
+      ],
+      "retrieved_context_count": 12,
+      "scores": {
+        "context_precision": 0.9761904761742063,
+        "context_recall": 0.4
+      }
+    }
+  ]
+}

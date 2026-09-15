@@ -7,6 +7,7 @@ from cdm_rag.db.connection import create_qdrant_client
 from cdm_rag.db.vec_db import QdrantVectorStore
 from cdm_rag.ingestion.embed import OpenAIEmbeddingsModel
 from cdm_rag.retrieval.answer_service import AnswerService
+from cdm_rag.retrieval.reranker import CohereReranker
 from cdm_rag.retrieval.retriever import CdmRetriever
 
 
@@ -20,17 +21,7 @@ def create_answer_service(
     :return: tuple[AnswerService, AsyncQdrantClient]
     """
     client = create_qdrant_client(settings)
-    vector_store = QdrantVectorStore(client)
-    embedding_model = OpenAIEmbeddingsModel(
-        model_name=settings.embedding.model,
-        api_key=settings.openai_api_key,
-    )
-    retriever = CdmRetriever(
-        vector_store=vector_store,
-        embedding_model=embedding_model,
-        collection_name=settings.ingestion.collection_name,
-        config=settings.retrieval,
-    )
+    retriever = create_retriever(settings, client)
     llm = ChatOpenAI(
         model=settings.llm.model,
         api_key=settings.openai_api_key,
@@ -41,6 +32,40 @@ def create_answer_service(
         store=False,
     )
     return AnswerService(retriever=retriever, llm=llm), client
+
+
+def create_retriever(
+    settings: Settings,
+    client: AsyncQdrantClient,
+) -> CdmRetriever:
+    """
+    Build a CDM retriever using an existing Qdrant client
+
+    :param settings: Settings object
+    :param client: AsyncQdrantClient object
+    :return: CdmRetriever object
+    """
+    if (
+        settings.cohere_api_key is None
+        or not settings.cohere_api_key.get_secret_value().strip()
+    ):
+        raise ValueError(
+            "COHERE_API_KEY must be set for retrieval and answering"
+        )
+
+    return CdmRetriever(
+        vector_store=QdrantVectorStore(client),
+        embedding_model=OpenAIEmbeddingsModel(
+            model_name=settings.embedding.model,
+            api_key=settings.openai_api_key,
+        ),
+        reranker=CohereReranker.from_api_key(
+            settings.cohere_api_key.get_secret_value(),
+            settings.reranker,
+        ),
+        collection_name=settings.ingestion.collection_name,
+        config=settings.retrieval,
+    )
 
 
 def get_answer_service(request: Request) -> AnswerService:

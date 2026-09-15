@@ -73,6 +73,27 @@ class AnswerService:
             question,
             model_id=model_id,
         )
+        return await self.answer_from_chunks(question, retrieved)
+
+    async def answer_from_chunks(
+        self,
+        question: str,
+        retrieved: list[RetrievedChunk],
+    ) -> AnswerResult:
+        """
+        Produce an answer from an already retrieved set of CDM chunks
+
+        This is useful for evaluation because the exact chunks scored by Ragas
+        are also the chunks supplied to the answer model.
+
+        :param question: User query
+        :param retrieved: Retrieved chunks to use as answer context
+        :return: AnswerResult
+        """
+        question = question.strip()
+        if not question:
+            raise ValueError("question must not be empty")
+
         if not retrieved:
             return AnswerResult(
                 answer=(
@@ -106,7 +127,7 @@ class AnswerService:
                     model_id=result.chunk.model_id,
                     entity_name=result.chunk.entity_name,
                     source=result.chunk.source,
-                    score=result.score,
+                    score=result.rerank_score,
                 )
                 for index, result in enumerate(retrieved, start=1)
             ),
@@ -129,3 +150,7 @@ class AnswerService:
                 )
             )
         return "\n\n".join(blocks)
+
+    async def aclose(self) -> None:
+        """Close resources owned by the retriever"""
+        await self.retriever.aclose()

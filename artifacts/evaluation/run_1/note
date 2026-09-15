@@ -1,0 +1,36 @@
+Retrieval metrics:
+
+{
+  "judge_model": "gpt-4o-mini",
+  "case_count": 11,
+  "duration_seconds": 485.6834131249925,
+  "averages": {
+    "context_precision": 0.5628568257882566,
+    "context_recall": 0.7878787878787878
+  }
+
+Generation metrics:
+
+{
+  "judge_model": "gpt-4o-mini",
+  "case_count": 11,
+  "duration_seconds": 64.79221558303107,
+  "averages": {
+    "answer_accuracy": 0.38636363636363635,
+    "context_relevance": 0.9545454545454546,
+    "response_groundedness": 0.9090909090909091
+  }
+
+
+
+1. As the testset is RAGAS-generated, it may produce factually untrue testcases:
+    - "What is the type_atribute for the FHInvestment entity in retail banking?" third testcase from above
+    - FHInvestment has many type_attribute attributes and nothing in the question identifies performance3Y
+    - Thats why answeer accuracy is 0, regardless of context_relevance and response_groundedness being both 1.0
+    - Fix: changed the judge and generator models from the config to a better model (changed for 5.6-sol from weak gpt-4o-mini)
+2. Retrieval context_precision precision is low due to the current design: after hybrid search selects an entity,
+get_entity_chunks() retrieves every attribute belonging to it and; attributes from first entity can fill the 40-chunk
+budget before useful attributes from the second entity are included.
+    - structural chunks come from Qdrant scroll(), so they have no relevance score and no semantic ordering
+    - they are pretty useful, but need to validate and rank them
+    - upd: added reranking

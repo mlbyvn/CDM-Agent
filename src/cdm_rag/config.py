@@ -47,8 +47,41 @@ class RetrievalConfig(BaseModel):
     Retrieval parameter config
     """
     top_k: int = Field(default=8, ge=1)
-    max_context_chunks: int = Field(default=40, ge=1)
-    max_entity_expansions: int = Field(default=2, ge=1)
+    candidate_pool_size: int = Field(default=30, ge=1)
+    max_context_chunks: int = Field(default=12, ge=1)
+    max_entity_expansions: int = Field(default=3, ge=1)
+    max_chunks_per_entity: int = Field(default=4, ge=1)
+    max_relationship_chunks: int = Field(default=4, ge=1)
+
+
+class RerankerConfig(BaseModel):
+    """Cohere second-stage reranker configuration"""
+
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    model: str = Field(default="rerank-v4.0-fast", min_length=1)
+    max_tokens_per_doc: int = Field(default=4_096, ge=1)
+    timeout: float = Field(default=30.0, gt=0)
+
+
+class EvaluationConfig(BaseModel):
+    """Ragas evaluation and synthetic test-set configuration"""
+
+    model_config = ConfigDict(
+        frozen=True,
+        extra="forbid",
+        str_strip_whitespace=True,
+    )
+
+    judge_model: str = Field(default="gpt-5.6-sol", min_length=1)
+    generator_model: str = Field(default="gpt-5.6-sol", min_length=1)
+    testset_size: int = Field(default=20, ge=1)
+    max_source_chunks: int = Field(default=250, ge=1)
+    max_tokens: int = Field(default=4_096, ge=1)
 
 
 class IngestionConfig(BaseModel):
@@ -75,6 +108,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
     openai_api_key: SecretStr
+    cohere_api_key: SecretStr | None = None
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: SecretStr | None = None
     qdrant_timeout: int = Field(default=60, ge=1)
@@ -83,6 +117,8 @@ class Settings(BaseSettings):
     llm: LLMConfig = Field(default_factory=LLMConfig)
     embedding: EmbeddingConfig = Field(default_factory=EmbeddingConfig)
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
+    reranker: RerankerConfig = Field(default_factory=RerankerConfig)
+    evaluation: EvaluationConfig = Field(default_factory=EvaluationConfig)
     ingestion: IngestionConfig
 
 @lru_cache

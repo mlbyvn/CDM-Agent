@@ -10,7 +10,7 @@ from cdm_rag.retrieval.answer_service import AnswerService
 def create_app(
     answer_service: AnswerService | None = None,
 ) -> FastAPI:
-    """Create the FastAPI application, optionally with a test service."""
+    """Create the FastAPI application, optionally with a test service"""
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -25,6 +25,7 @@ def create_app(
         try:
             yield
         finally:
+            await service.aclose()
             await client.close()
 
     application = FastAPI(

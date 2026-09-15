@@ -4,9 +4,10 @@
 
 ## Configuration
 
-Copy `.env.example` to `.env` and set `OPENAI_API_KEY`. The default Qdrant URL
-is `http://localhost:6333`; set `QDRANT_URL` and optionally `QDRANT_API_KEY` for
-a different instance.
+Copy `.env.example` to `.env` and set `OPENAI_API_KEY` and `COHERE_API_KEY`.
+OpenAI provides embeddings and answer generation; Cohere reranks the hybrid
+retrieval candidates. The default Qdrant URL is `http://localhost:6333`; set
+`QDRANT_URL` and optionally `QDRANT_API_KEY` for a different instance.
 
 `configs/config.yaml` points to `/app/vendor/cdm/schemaDocuments`, which is
 populated automatically by the Docker build. For a local, non-Docker run,
@@ -37,6 +38,44 @@ Limit chat to one configured model when useful:
 ```bash
 uv run cdm-rag chat --model-id retail_banking
 ```
+
+## Evaluation with Ragas
+
+Generate a labelled test set from the CDM chunks already stored in Qdrant. The
+CDM chunks are passed to Ragas as pre-chunked documents, so Ragas does not split
+them a second time:
+
+```bash
+uv run cdm-rag generate-testset \
+  --model-id retail_banking \
+  --output artifacts/evaluation/testset.jsonl
+```
+
+Review the generated questions and reference answers before treating them as a
+stable benchmark. Each JSONL row needs `user_input` and `reference`; `case_id`
+and `model_id` are optional.
+
+Evaluate retrieval with Context Precision and Context Recall:
+
+```bash
+uv run cdm-rag evaluate-retrieval \
+  --dataset artifacts/evaluation/testset.jsonl \
+  --output artifacts/evaluation/retrieval-report.json
+```
+
+Evaluate the full retrieval-and-answer pipeline with NVIDIA Answer Accuracy,
+Context Relevance, and Response Groundedness:
+
+```bash
+uv run cdm-rag evaluate-end-to-end \
+  --dataset artifacts/evaluation/testset.jsonl \
+  --output artifacts/evaluation/end-to-end-report.json
+```
+
+The judge and generator models, generated test-set size, and maximum number of
+source chunks are configured under `evaluation` in `configs/config.yaml`.
+Retrieval and end-to-end evaluation also require `COHERE_API_KEY` because they
+execute the production retrieval pipeline.
 
 ## API
 

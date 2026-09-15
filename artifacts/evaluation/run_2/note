@@ -1,0 +1,28 @@
+ Retrieval metrics:
+
+ {
+  "judge_model": "gpt-5.6-sol",
+  "case_count": 12,
+  "duration_seconds": 584.6802522909711,
+  "averages": {
+    "context_precision": 0.7234848484540702,
+    "context_recall": 0.8458333333333333
+  },
+
+  Generation metrics:
+
+{
+  "judge_model": "gpt-5.6-sol",
+  "case_count": 12,
+  "duration_seconds": 128.29072733299108,
+  "averages": {
+    "answer_accuracy": 0.6875,
+    "context_relevance": 0.875,
+    "response_groundedness": 1.0
+  }
+
+
+- Both metrics are much better with reranking
+- And both have problems with cases 7 and 10 (0.25 answer and low precision)
+    - Case 7: the question is ambiguous, expected FICard.statuscode can be easily interpreted as FICard.status
+    - Case 10: Poorly constructed reference answer

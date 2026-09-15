@@ -244,14 +244,14 @@ class QdrantVectorStore:
     async def scroll(
         self,
         collection_name: str,
-        filters: models.Filter,
+        filters: models.Filter | None,
         limit: int,
     ) -> list[models.Record]:
         """
         Retrieve payload records using exact metadata filters
 
         :param collection_name: Collection to read from
-        :param filters: Qdrant payload filters
+        :param filters: Optional Qdrant payload filters
         :param limit: Maximum number of records to return
         :return: Matching Qdrant records
         """
