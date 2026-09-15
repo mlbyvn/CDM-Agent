@@ -9,6 +9,8 @@ cdm:
 ingestion:
   collection_name: cdm_models
   batch_size: 64
+  upsert_max_retries: 3
+  retry_backoff_seconds: 1.0
   source_revision: dd21d715e05ebf740a11356c80b5c3b4c38a89c2
 
 llm:
@@ -22,3 +24,5 @@ embedding:
 
 retrieval:
   top_k: 8
+  max_context_chunks: 40
+  max_entity_expansions: 2

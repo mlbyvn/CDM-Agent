@@ -1,7 +1,7 @@
 import logging
-import os
-from dotenv import load_dotenv
+
 from langchain_openai import OpenAIEmbeddings
+from pydantic import SecretStr
 import tiktoken
 
 from cdm_rag.data_models.chunks import Chunk
@@ -15,15 +15,12 @@ class OpenAIEmbeddingsModel:
     def __init__(
             self,
             model_name: str,
+            api_key: SecretStr,
     ):
-        load_dotenv()
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            raise ValueError("OPENAI_API_KEY is required")
         self.model_name = model_name
         self.client = OpenAIEmbeddings(
             model=model_name,
-            openai_api_key=api_key,
+            api_key=api_key,
         )
         logger.info(f"OpenAI embedding model initialized: {model_name}")
 

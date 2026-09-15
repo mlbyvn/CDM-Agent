@@ -1,11 +1,12 @@
 from qdrant_client import AsyncQdrantClient, models
+import asyncio
 import logging
 from uuid import NAMESPACE_URL, uuid5
 
 from cdm_rag.data_models.chunks import Chunk
-from qdrant_client.fastembed_common import QueryResponse
+from qdrant_client.http.exceptions import ResponseHandlingException
+from qdrant_client.http.models.models import QueryResponse
 from typing import Optional
-import asyncio
 
 logger = logging.getLogger(__name__)
 
@@ -91,6 +92,8 @@ class QdrantVectorStore:
             embeddings: list[list[float]],
             chunks: list[Chunk],
             batch_size: int,
+            max_retries: int = 3,
+            retry_backoff_seconds: float = 1.0,
     ) -> None:
         """
         Insert points into the vector database
@@ -99,10 +102,16 @@ class QdrantVectorStore:
         :param embeddings: The embeddings of the documents
         :param chunks: The validated chunks to upload
         :param batch_size: The batch size for inserting documents
+        :param max_retries: The maximum number of retries for inserting documents
+        :param retry_backoff_seconds: The backoff time in seconds between retries
         :return: None
         """
         if batch_size <= 0:
             raise ValueError("Batch size must be greater than 0")
+        if max_retries < 0:
+            raise ValueError("max_retries must be greater than or equal to 0")
+        if retry_backoff_seconds < 0:
+            raise ValueError("retry_backoff_seconds must be greater than or equal to 0")
         points: list[models.PointStruct] = []
         for embedding, chunk in zip(
                 embeddings,
@@ -133,15 +142,34 @@ class QdrantVectorStore:
                     payload=chunk.model_dump(mode="json"),
                 )
             )
-        await asyncio.to_thread(
-            self.client.upload_points,
-            collection_name=collection_name,
-            points=points,
-            batch_size=batch_size,
-            parallel=4,
-            max_retries=3,
-            wait=True,
-        )
+        for start in range(0, len(points), batch_size):
+            batch = points[start:start + batch_size]
+            for attempt in range(max_retries + 1):
+                try:
+                    result = await self.client.upsert(
+                        collection_name=collection_name,
+                        points=batch,
+                        wait=True,
+                    )
+                    break
+                except ResponseHandlingException:
+                    if attempt >= max_retries:
+                        raise
+                    delay = retry_backoff_seconds * (2 ** attempt)
+                    logger.warning(
+                        "Qdrant upsert failed for batch starting at %d; "
+                        "retrying in %.1f seconds (%d/%d)",
+                        start,
+                        delay,
+                        attempt + 1,
+                        max_retries,
+                    )
+                    await asyncio.sleep(delay)
+            if result.status != models.UpdateStatus.COMPLETED:
+                raise RuntimeError(
+                    "Qdrant did not complete point upsert: "
+                    f"batch starting at {start}, status={result.status}"
+                )
         logger.info("Added %d documents to %s", len(chunks), collection_name)
 
     async def search(
@@ -152,8 +180,9 @@ class QdrantVectorStore:
             filters: Optional[models.Filter] = None,
     ) -> QueryResponse:
         """
-        Dense vector search
+        Naive dense vector search
 
+        :dev: Needed only for performance testing, use hybrid_search instead
         :param collection_name: The name of the collection to insert documents into
         :param query_vector: The embedded query
         :param top_k: Top k results to return
@@ -212,4 +241,39 @@ class QdrantVectorStore:
             with_vectors=False,
         )
 
+    async def scroll(
+        self,
+        collection_name: str,
+        filters: models.Filter,
+        limit: int,
+    ) -> list[models.Record]:
+        """
+        Retrieve payload records using exact metadata filters
 
+        :param collection_name: Collection to read from
+        :param filters: Qdrant payload filters
+        :param limit: Maximum number of records to return
+        :return: Matching Qdrant records
+        """
+        if limit <= 0:
+            raise ValueError("limit must be greater than 0")
+
+        records: list[models.Record] = []
+        offset: models.ExtendedPointId | None = None
+
+        while len(records) < limit:
+            page, next_offset = await self.client.scroll(
+                collection_name=collection_name,
+                scroll_filter=filters,
+                limit=min(100, limit - len(records)),
+                offset=offset,
+                with_payload=True,
+                with_vectors=False,
+            )
+            records.extend(page)
+
+            if next_offset is None or not page:
+                break
+            offset = next_offset
+
+        return records

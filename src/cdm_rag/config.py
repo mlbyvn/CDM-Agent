@@ -47,6 +47,8 @@ class RetrievalConfig(BaseModel):
     Retrieval parameter config
     """
     top_k: int = Field(default=8, ge=1)
+    max_context_chunks: int = Field(default=40, ge=1)
+    max_entity_expansions: int = Field(default=2, ge=1)
 
 
 class IngestionConfig(BaseModel):
@@ -61,6 +63,8 @@ class IngestionConfig(BaseModel):
 
     collection_name: str = Field(min_length=1)
     batch_size: int = Field(ge=1)
+    upsert_max_retries: int = Field(default=3, ge=0)
+    retry_backoff_seconds: float = Field(default=1.0, ge=0)
     source_revision: str = Field(min_length=1)
 
 
@@ -73,6 +77,7 @@ class Settings(BaseSettings):
     openai_api_key: SecretStr
     qdrant_url: str = "http://localhost:6333"
     qdrant_api_key: SecretStr | None = None
+    qdrant_timeout: int = Field(default=60, ge=1)
 
     cdm: CdmConfig
     llm: LLMConfig = Field(default_factory=LLMConfig)

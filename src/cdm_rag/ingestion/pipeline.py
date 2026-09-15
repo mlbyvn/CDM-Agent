@@ -86,6 +86,8 @@ class CdmIngestionPipeline:
             embeddings=embeddings,
             chunks=chunks,
             batch_size=self.config.batch_size,
+            max_retries=self.config.upsert_max_retries,
+            retry_backoff_seconds=self.config.retry_backoff_seconds,
         )
 
         result = IngestionResult(
