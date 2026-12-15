@@ -6,7 +6,8 @@ name: tdad
 on:
   push:
     branches: [main]
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it on public repos by default. Fork PRs get no secrets here.
+  pull_request:
     types: [opened, synchronize, reopened, closed]
   release:
     types: [published]
@@ -15,9 +16,8 @@ permissions: {}
 
 jobs:
   notify:
-    # Only PRs from branches of this repo: every PR run spends tdad's Claude budget and posts here, and this repo is
-    # public. tdad runs a PR's code in its sandbox, so removing this line is safe if outside PRs should be tested too.
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository
+    # Only PRs from branches of this repo: fork PRs get no secrets, so their dispatch could only fail.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - env:
