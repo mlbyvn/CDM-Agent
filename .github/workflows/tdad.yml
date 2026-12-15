@@ -6,7 +6,8 @@ name: tdad
 on:
   push:
     branches: [main]
-  pull_request_target:
+  # Not pull_request_target: GitHub blocks it on public repos by default. Fork PRs get no secrets here.
+  pull_request:
     types: [opened, synchronize, reopened, closed]
   release:
     types: [published]
@@ -15,9 +16,8 @@ permissions: {}
 
 jobs:
   notify:
-    # Only PRs from branches of this repo: every PR run spends tdad's Claude budget and posts here, and this repo is
-    # public. tdad runs a PR's code in its sandbox, so removing this line is safe if outside PRs should be tested too.
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository
+    # Only PRs from branches of this repo: fork PRs get no secrets, so their dispatch could only fail.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - env:
@@ -25,11 +25,14 @@ jobs:
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.pull_request.number }}
           TAG: ${{ github.event.release.tag_name }}
+        # The dispatch endpoint itself: `gh workflow run` also reads tdad's default branch and watch.yml, which needs
+        # Contents: read on tdad, and that would let this repo read the hidden tests.
         run: |
           if [ -n "$TAG" ]; then
-            gh workflow run watch.yml -R mlbyvn/tdad -f event=release -f repo="$REPO" -f tag="$TAG"
+            set -- -f "inputs[event]=release" -f "inputs[tag]=$TAG"
           elif [ -n "$NUMBER" ]; then
-            gh workflow run watch.yml -R mlbyvn/tdad -f event=pr -f repo="$REPO" -f number="$NUMBER"
+            set -- -f "inputs[event]=pr" -f "inputs[number]=$NUMBER"
           else
-            gh workflow run watch.yml -R mlbyvn/tdad -f event=main -f repo="$REPO"
+            set -- -f "inputs[event]=main"
           fi
+          gh api -X POST repos/mlbyvn/tdad/actions/workflows/watch.yml/dispatches -f ref=main -f "inputs[repo]=$REPO" "$@"
