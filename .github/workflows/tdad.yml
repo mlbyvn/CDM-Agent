@@ -1,0 +1,35 @@
+# tdad (mlbyvn/tdad) writes hidden tests for this repo and comments on its PRs. This workflow only tells tdad that
+# something happened; no code of the PR runs here.
+# Secret: TDAD_DISPATCH_TOKEN, a fine-grained token for mlbyvn/tdad with only "Actions: read and write".
+name: tdad
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  notify:
+    # Only PRs from branches of this repo: every PR run spends tdad's Claude budget and posts here, and this repo is
+    # public. tdad runs a PR's code in its sandbox, so removing this line is safe if outside PRs should be tested too.
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.TDAD_DISPATCH_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -n "$TAG" ]; then
+            gh workflow run watch.yml -R mlbyvn/tdad -f event=release -f repo="$REPO" -f tag="$TAG"
+          elif [ -n "$NUMBER" ]; then
+            gh workflow run watch.yml -R mlbyvn/tdad -f event=pr -f repo="$REPO" -f number="$NUMBER"
+          else
+            gh workflow run watch.yml -R mlbyvn/tdad -f event=main -f repo="$REPO"
+          fi
