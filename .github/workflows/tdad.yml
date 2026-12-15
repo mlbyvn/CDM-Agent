@@ -15,8 +15,8 @@ permissions: {}
 
 jobs:
   notify:
-    # Only PRs from branches of this repo: tdad runs a PR's code, and this repo is public. Remove this line once
-    # tdad runs that code in its sandbox (mlbyvn/tdad PR 5).
+    # Only PRs from branches of this repo: every PR run spends tdad's Claude budget and posts here, and this repo is
+    # public. tdad runs a PR's code in its sandbox, so removing this line is safe if outside PRs should be tested too.
     if: github.event_name != 'pull_request_target' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
