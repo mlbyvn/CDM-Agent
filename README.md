@@ -82,6 +82,14 @@ traceable.
   generation and judging. A manually reviewed golden set benchmark and human evaluation
   should complement the automated metrics
 
+## API authentication
+
+Every `/api/v1` endpoint except `/api/v1/health` requires the request header `X-API-Key` with the value of the
+`API_KEY` environment variable, compared exactly (case-sensitive, no trimming). A request with a missing or wrong key
+is rejected with `401 Unauthorized` and is never answered. The key is accepted only in that header, never in the URL,
+and is never written to logs. `API_KEY` must be set to a non-empty value; without it the API refuses every query
+instead of running unprotected.
+
 ## Configuration
 
 Copy `.env.example` to `.env` and set `OPENAI_API_KEY` and `COHERE_API_KEY`.
