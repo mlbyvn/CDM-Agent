@@ -1,5 +1,6 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends
+from cdm_rag.api.auth import check_api_key
 from cdm_rag.api.dependencies import get_answer_service
 from cdm_rag.api.schemas import HealthResponse, QueryRequest
 from cdm_rag.retrieval.answer_service import AnswerResult, AnswerService
@@ -16,7 +17,7 @@ async def health() -> HealthResponse:
     return HealthResponse()
 
 
-@router.post("/query", response_model=AnswerResult)
+@router.post("/query", response_model=AnswerResult, dependencies=[Depends(check_api_key)])
 async def query(
     request: QueryRequest,
     answer_service: Annotated[AnswerService, Depends(get_answer_service)],

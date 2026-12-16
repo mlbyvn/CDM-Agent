@@ -45,6 +45,7 @@ def test_query_delegates_to_answer_service(
 ) -> None:
     response = client.post(
         "/api/v1/query",
+        headers={"X-API-Key": "changeme"},
         json={
             "question": "  What is Account?  ",
             "model_id": "retail_banking",
@@ -74,7 +75,7 @@ def test_query_rejects_invalid_requests(
     answer_service: StubAnswerService,
     payload: dict[str, object],
 ) -> None:
-    response = client.post("/api/v1/query", json=payload)
+    response = client.post("/api/v1/query", json=payload, headers={"X-API-Key": "changeme"})
 
     assert response.status_code == 422
     assert answer_service.calls == []
