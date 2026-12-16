@@ -15,6 +15,7 @@ class StubAnswerService(AnswerService):
         self,
         question: str,
         model_id: str | None = None,
+        session_id=None,
     ) -> AnswerResult:
         self.calls.append((question, model_id))
         return AnswerResult(answer="Account is a CDM entity.")

@@ -77,10 +77,17 @@ traceable.
   attributes, entity references and end-to-end relationships. May be addressed with metadata engineering and more precise filtering
   does not fully resolve every advanced CDM construct or unfold indirect relationships
 - **Fixed chunk granularity**: some large chunks may have a long attribute list, while small chunks on the other hand may provide too little context. Can address it by implementing a parent-child chunking
-- **Currently no chat memory**: each question - another query
 - **Synthetic eval bias**: Ragas test cases and metrics rely on LLM
   generation and judging. A manually reviewed golden set benchmark and human evaluation
   should complement the automated metrics
+
+## Chat memory
+
+`POST /api/v1/query` accepts an optional `session_id`. Queries with the same `session_id` form one conversation: the
+model receives the last 5 question-and-answer pairs of that session (oldest first) before the new question. Sessions
+are isolated: a session never sees the history of another session. A query without `session_id` has no history and
+leaves none behind. `DELETE /api/v1/sessions/{session_id}` forgets a session's history; deleting a session that does
+not exist succeeds and changes nothing.
 
 ## Configuration
 
