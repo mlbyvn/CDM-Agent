@@ -1,5 +1,5 @@
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict, Field
 
 from cdm_rag.retrieval.retriever import CdmRetriever, RetrievedChunk
@@ -27,6 +27,17 @@ writing, coding, or entertainment requests
 * For an out-of-scope request, say
 that you can only answer questions about the ingested CDM definitions.
 """.strip()
+
+
+# stores chat history for all sessions
+chat_history = {}
+MAX_HISTORY = 5
+
+
+def get_history(session_id, history=[]):
+    if session_id in chat_history:
+        return chat_history[session_id]
+    return history
 
 
 class AnswerSource(BaseModel):
@@ -66,12 +77,14 @@ class AnswerService:
         self,
         question: str,
         model_id: str | None = None,
+        session_id=None,
     ) -> AnswerResult:
         """
         Retrieve CDM context and produce a grounded answer
 
         :param question: User query
         :param model_id: Id of the CDM model (e.g., retail_banking)
+        :param session_id: id of the chat session (for chat memory)
         :return: AnswerResult
         """
         question = question.strip()
@@ -82,12 +95,23 @@ class AnswerService:
             question,
             model_id=model_id,
         )
-        return await self.answer_from_chunks(question, retrieved)
+        history = get_history(session_id)
+        result = await self.answer_from_chunks(question, retrieved, history)
+        # save the question and answer in the history
+        try:
+            history.append(HumanMessage(content=question))
+            history.append(AIMessage(content=result.answer))
+            if session_id:
+                chat_history[session_id] = history
+        except:
+            pass
+        return result
 
     async def answer_from_chunks(
         self,
         question: str,
         retrieved: list[RetrievedChunk],
+        history=[],
     ) -> AnswerResult:
         """
         Produce an answer from an already retrieved set of CDM chunks
@@ -97,6 +121,7 @@ class AnswerService:
 
         :param question: User query
         :param retrieved: Retrieved chunks to use as answer context
+        :param history: previous messages of the chat
         :return: AnswerResult
         """
         question = question.strip()
@@ -113,8 +138,9 @@ class AnswerService:
 
         context = self._format_context(retrieved)
         response = await self.llm.ainvoke(
-            [
-                SystemMessage(content=SYSTEM_PROMPT),
+            [SystemMessage(content=SYSTEM_PROMPT)]
+            + history[-MAX_HISTORY:]
+            + [
                 HumanMessage(
                     content=(
                         f"Question:\n{question}\n\n"

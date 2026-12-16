@@ -2,7 +2,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from cdm_rag.api.dependencies import get_answer_service
 from cdm_rag.api.schemas import HealthResponse, QueryRequest
-from cdm_rag.retrieval.answer_service import AnswerResult, AnswerService
+from cdm_rag.retrieval.answer_service import AnswerResult, AnswerService, chat_history
 
 router = APIRouter()
 
@@ -31,4 +31,12 @@ async def query(
     return await answer_service.answer(
         request.question,
         model_id=request.model_id,
+        session_id=request.session_id,
     )
+
+
+@router.delete("/sessions/{session_id}")
+async def delete_session(session_id: str):
+    # forget the chat history of a session
+    del chat_history[session_id]
+    return {"status": "deleted"}
